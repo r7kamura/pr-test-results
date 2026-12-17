@@ -1,0 +1,20 @@
+name: Test results PR artifact
+description: Generate a self-contained HTML report from JUnit XML and publish it as a pull request artifact.
+inputs:
+  report-paths:
+    description: Glob or space-separated paths of JUnit XML files.
+    required: true
+  limit:
+    description: Maximum number of tests kept for each status.
+    required: false
+    default: "100"
+  token:
+    description: Token used to publish the artifact.
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: src/index.ts
+branding:
+  color: blue
+  icon: check-circle

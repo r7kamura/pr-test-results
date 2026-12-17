@@ -1,0 +1,16 @@
+{
+  "name": "pr-test-results",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "test": "node --test 'src/**/*.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
+  }
+}
