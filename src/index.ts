@@ -13,6 +13,12 @@ type PullRequestEvent = {
 async function run(): Promise<void> {
   const inputs = parseInputs(process.env);
   const report = generateReport(inputs.reportPaths, inputs.limit);
+  if (!report) {
+    console.log(
+      `::warning::No JUnit XML files matched: ${inputs.reportPaths.join(" ")}; skipping publish.`,
+    );
+    return;
+  }
   console.log(
     `Parsed ${report.fileCount} file(s), ${report.testCaseCount} test case(s), ${report.failedCount} failed.`,
   );
