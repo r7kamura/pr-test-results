@@ -33,10 +33,13 @@ export type Report = {
   testCaseCount: number;
 };
 
-export function generateReport(reportPaths: string[], limit: number): Report {
+export function generateReport(
+  reportPaths: string[],
+  limit: number,
+): Report | undefined {
   const files = expandPatterns(reportPaths);
   if (files.length === 0) {
-    throw new Error(`No JUnit XML files matched: ${reportPaths.join(" ")}`);
+    return undefined;
   }
   const testCases = files.flatMap(parseJunit);
   return {
