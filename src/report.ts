@@ -342,7 +342,6 @@ ${shown.map(row).join("")}
 <title>${escapeHtml(title)}</title>
 <style>${STYLE}</style></head>
 <body>
-<h1>${escapeHtml(title)}</h1>
 <div class="summary">${summaryCards}</div>
 ${table}
 ${note}
