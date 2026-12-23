@@ -31,6 +31,7 @@ async function run(): Promise<void> {
   const pullRequest = readPullRequestEvent();
   await publishArtifact({
     apiUrl: process.env.GITHUB_API_URL || "https://api.github.com",
+    artifactName: inputs.artifactName,
     commitOid: pullRequest.headSha,
     html: report.html,
     pullRequestNumber: pullRequest.number,

@@ -26,6 +26,9 @@ Note that pull request artifacts are a GitHub feature preview. Anyone who wants 
 
 ## Inputs
 
+- `artifact-name`
+  - Name of the pull request artifact. Set different names to publish separate reports, for example from unit tests and integration tests, on the same pull request.
+  - Default: `test-results.html`
 - `report-paths`
   - Glob or space-separated paths of JUnit XML files. Multiple files are merged into one report.
   - Required
