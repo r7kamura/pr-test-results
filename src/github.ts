@@ -1,5 +1,6 @@
 export async function publishArtifact({
   apiUrl,
+  artifactName,
   commitOid,
   html,
   pullRequestNumber,
@@ -7,13 +8,14 @@ export async function publishArtifact({
   token,
 }: {
   apiUrl: string;
+  artifactName: string;
   commitOid: string;
   html: string;
   pullRequestNumber: number;
   repository: string;
   token: string;
 }): Promise<void> {
-  const path = `/repos/${repository}/pulls/${pullRequestNumber}/artifacts/test-results.html`;
+  const path = `/repos/${repository}/pulls/${pullRequestNumber}/artifacts/${encodeURIComponent(artifactName)}`;
   const response = await fetch(`${apiUrl}${path}`, {
     body: JSON.stringify({
       body: html,

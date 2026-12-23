@@ -1,6 +1,10 @@
 name: Test results PR artifact
 description: Generate a self-contained HTML report from JUnit XML and publish it as a pull request artifact.
 inputs:
+  artifact-name:
+    description: Name of the pull request artifact.
+    required: false
+    default: test-results.html
   report-paths:
     description: Glob or space-separated paths of JUnit XML files.
     required: true
